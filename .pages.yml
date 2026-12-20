@@ -16,6 +16,7 @@ media:
     label: CV (PDF)
     input: assets/papers
     output: /assets/papers
+    extensions: [pdf]
   - name: teaching
     label: Course images
     input: teaching
@@ -81,7 +82,7 @@ content:
         label: CV (PDF)
         type: file
         required: true
-        description: To replace the CV, upload the new PDF here and select it. The CV page and its download button follow this field.
+        description: 'To replace the CV: click the trash icon to clear the current file, click Upload and choose the new PDF, then Save. The CV page and its download button follow this field.'
         options:
           media: papers
           extensions: [pdf]
