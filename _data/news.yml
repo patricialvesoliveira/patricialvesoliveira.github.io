@@ -1,112 +1,126 @@
 # In time order, oldest at the top. The website shows everything newest first, so new entries go at the bottom.
-months:
-- date: May 2020
-  items:
-  - Defended my PhD!
-- date: Aug 2020
-  items:
-  - Started as a Postdoc at CS UW
-- date: Mar 2021
-  items:
-  - Best [Paper](https://dl.acm.org/doi/abs/10.1145/3434073.3444650) Award at [HRI 2021](https://humanrobotinteraction.org/2021/awards/) - [video](https://www.youtube.com/watch?v=E2trLGclTc8)
-- date: Apr 2021
-  items:
-  - "[Paper](https://dl.acm.org/doi/fullHtml/10.1145/3450741.3465267) accepted at [C&C](https://dis.acm.org/2021/) - [video](https://www.youtube.com/watch?v=6T-QjgF1AEo)"
-  - Pictorial accepted at [DIS](https://dis.acm.org/2021/) - [video](https://www.youtube.com/watch?v=JpDV9FF3Sf0)
-- date: Jun 2021
-  items:
-  - "[Paper](https://onlinelibrary.wiley.com/doi/10.1002/jocb.514) accepted in the [Journal of Creative Behavior](https://onlinelibrary.wiley.com/journal/21626057)"
-- date: Oct 2021
-  items:
-  - "[Paper](https://openreview.net/forum?id=0WDtVJVwBcf) accepted at [CoRL 2021](https://2021.corl.org/)"
-  - "[Paper](https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2022.983408/full) accepted at Frontiers in [Robotics and AI](https://www.frontiersin.org/journals/robotics-and-ai)"
-- date: Nov 2021
-  items:
-  - Paper accepted at [PLATEAU](https://2021.plateau-workshop.org/)
-- date: Mar 2022
-  items:
-  - Paper accepted at [HRI](https://humanrobotinteraction.org/2022/)
-  - Organized [workshop](https://theoriahri.wixsite.com/theoria) at [HRI](https://humanrobotinteraction.org/2022/)
-- date: Oct 2022
-  items:
-  - "[Paper](https://dl.acm.org/doi/abs/10.1145/3526113.3545707) accepted at [UIST](https://uist.acm.org/uist2022/)"
-- date: Mar 2023
-  items:
-  - "[Video](https://dl.acm.org/doi/abs/10.1145/3568294.3580209) accepted at [HRI](https://humanrobotinteraction.org/2023/index.html)"
-  - "[Best Paper Award](https://dl.acm.org/doi/abs/10.1145/3568162.3576988) at [HRI](https://humanrobotinteraction.org/2023/index.html)"
-- date: Nov 2023
-  items:
-  - Started as a Senior UX Designer for [Astro](https://www.amazon.com/dp/B078NSDFSB) at Amazon Lab126
-- date: Jan 2024
-  items:
-  - Started as an Assistant Professor of [Robotics](https://robotics.umich.edu/) at UMich
-  - Launched [Robot Studio](https://www.robotdesign.studio/)!
-  - Launched the new class [Design for HRI](https://patricialvesoliveira.com/Design-For-HRI-Winter-2024/) at UMich
-- date: Mar 2024
-  items:
-  - Keynote at the Disability Visibility Symposium
-  - "[Workshop](https://dl.acm.org/doi/abs/10.1145/3610978.3638167) accepted at [HRI](https://humanrobotinteraction.org/2024/index.html)"
-- date: May 2024
-  items:
-  - Keynote & Panelist at [Haru Fest](https://mypersonalrobots.org/events/haru-fest-2024)
-- date: Jun 2024
-  items:
-  - Keynote at [BMW Summer School](https://www.summerschool.bmw/content/dam/grpw/websites/summerschool_bmw/2024_Draft_Schedule_BMW_Summer_School_pre-final.pdf)
-  - Invited Talk at [Honda Research Institute Europe](https://www.honda-ri.de/)
-- date: Jul 2024
-  items:
-  - Received the [DARPA YFA](https://robotics.umich.edu/news/2025/authenticity-in-artwork-with-robotics-receives-darpa-young-faculty-award/)
-- date: Aug 2024
-  items:
-  - Received the NSF EAGER Award
-- date: Nov 2024
-  items:
-  - Keynote and panel at [FARI Conference](https://www.conference.fari.brussels/)
-- date: Jan 2025
-  items:
-  - Launched the new class ROB340 at UMich
-  - Published chapter on "Metaphors" in the book "[Designing Interactions with Robots Methods and Perspectives](https://www.routledge.com/Designing-Interactions-with-Robots-Methods-and-Perspectives/Lupetti-Zaga-Cila-Sabanovic-Jung/p/book/9781032430270)"
-- date: Feb 2025
-  items:
-  - Poster accepted at [WeRobot 2025](https://www.werobot2025.ca/)
-  - Paper accepted in [ICRA Arts & Robotics](https://roboticart.org/icra2025/)
-  - Late-Breaking Work accepted at [CHI](https://chi2025.acm.org/)
-  - "[Talk](https://www.youtube.com/live/Z4Q-wsOOVL4?si=h1RPqLpPXWb393qe&t=1017) on “Inspiring Robots” at Chicago Creative Machines"
-- date: Mar 2025
-  items:
-  - Keynote speaker at the AAAI Spring Symposium on [Child-AI Interaction in the Era of Foundation Models](https://sites.google.com/iu.edu/childai-aaai2025/)
-  - Received the [Research Scouts](https://medresearch.umich.edu/office-research/about-office-research/research-scouts) Award
-- date: Apr 2025
-  items:
-  - Poster accepted on [WeRobot](https://www.uwindsor.ca/law/3450/werobot-2025)
-  - 'Panelist at "[Beyond Human: AI, Opera, and the Art of Machine Expression](https://events.umich.edu/event/134064)"'
-  - Organized the [HRI Design Retreat](https://hridesignretreat.com/)
-- date: May 2025
-  items:
-  - LBR accepted at [CHI 2025](https://chi2025.acm.org/)
-  - Demo and LBR accepted at [ICRA 2025](https://www.icra2025.org/)
-  - Award in the for Arts & Robotics at [ICRA 2025](https://www.icra2025.org/)
-- date: Jun 2025
-  items:
-  - Creation of [Robo Reflections](https://studiorobot.github.io/robo-reflections/), a new HRI reading group at UMich
-  - Workshop at Detroit Empower
-  - Invited Speaker at [Open Style Lab](https://www.openstylelab.org/) Summer Program
-- date: Jul 2025
-  items:
-  - Pictorial accepted at [DIS](https://dis.acm.org/2025/)
-  - Invited talk at ETH Social Brain Sciences
-- date: Sep 2025
-  items:
-  - Selected as a Rising Woman Start in Social Robotics by ICSR+AI
-- date: Oct 2025
-  items:
-  - Award from the [Swiss Science National Foundation (SNSF)](https://www.snf.ch/en)
-- date: Nov 2025
-  items:
-  - Award from [ETH RobotX](https://robotx.ethz.ch/)
-- date: Jan 2026
-  items:
-  - "[Invited talk](https://youtu.be/_irQ6zOXzB4?si=tbSyLTFGW2RC7Mou&t=9) at Princeton University"
-- date: Jan-Jun 2026
-  items:
-  - Academic Guest at [ETH](https://ethz.ch/en.html)
+years:
+- year: 2020
+  months:
+  - month: May
+    items:
+    - Defended my PhD!
+  - month: Aug
+    items:
+    - Started as a Postdoc at CS UW
+- year: 2021
+  months:
+  - month: Mar
+    items:
+    - Best [Paper](https://dl.acm.org/doi/abs/10.1145/3434073.3444650) Award at [HRI 2021](https://humanrobotinteraction.org/2021/awards/) - [video](https://www.youtube.com/watch?v=E2trLGclTc8)
+  - month: Apr
+    items:
+    - "[Paper](https://dl.acm.org/doi/fullHtml/10.1145/3450741.3465267) accepted at [C&C](https://dis.acm.org/2021/) - [video](https://www.youtube.com/watch?v=6T-QjgF1AEo)"
+    - Pictorial accepted at [DIS](https://dis.acm.org/2021/) - [video](https://www.youtube.com/watch?v=JpDV9FF3Sf0)
+  - month: Jun
+    items:
+    - "[Paper](https://onlinelibrary.wiley.com/doi/10.1002/jocb.514) accepted in the [Journal of Creative Behavior](https://onlinelibrary.wiley.com/journal/21626057)"
+  - month: Oct
+    items:
+    - "[Paper](https://openreview.net/forum?id=0WDtVJVwBcf) accepted at [CoRL 2021](https://2021.corl.org/)"
+    - "[Paper](https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2022.983408/full) accepted at Frontiers in [Robotics and AI](https://www.frontiersin.org/journals/robotics-and-ai)"
+  - month: Nov
+    items:
+    - Paper accepted at [PLATEAU](https://2021.plateau-workshop.org/)
+- year: 2022
+  months:
+  - month: Mar
+    items:
+    - Paper accepted at [HRI](https://humanrobotinteraction.org/2022/)
+    - Organized [workshop](https://theoriahri.wixsite.com/theoria) at [HRI](https://humanrobotinteraction.org/2022/)
+  - month: Oct
+    items:
+    - "[Paper](https://dl.acm.org/doi/abs/10.1145/3526113.3545707) accepted at [UIST](https://uist.acm.org/uist2022/)"
+- year: 2023
+  months:
+  - month: Mar
+    items:
+    - "[Video](https://dl.acm.org/doi/abs/10.1145/3568294.3580209) accepted at [HRI](https://humanrobotinteraction.org/2023/index.html)"
+    - "[Best Paper Award](https://dl.acm.org/doi/abs/10.1145/3568162.3576988) at [HRI](https://humanrobotinteraction.org/2023/index.html)"
+  - month: Nov
+    items:
+    - Started as a Senior UX Designer for [Astro](https://www.amazon.com/dp/B078NSDFSB) at Amazon Lab126
+- year: 2024
+  months:
+  - month: Jan
+    items:
+    - Started as an Assistant Professor of [Robotics](https://robotics.umich.edu/) at UMich
+    - Launched [Robot Studio](https://www.robotdesign.studio/)!
+    - Launched the new class [Design for HRI](https://patricialvesoliveira.com/Design-For-HRI-Winter-2024/) at UMich
+  - month: Mar
+    items:
+    - Keynote at the Disability Visibility Symposium
+    - "[Workshop](https://dl.acm.org/doi/abs/10.1145/3610978.3638167) accepted at [HRI](https://humanrobotinteraction.org/2024/index.html)"
+  - month: May
+    items:
+    - Keynote & Panelist at [Haru Fest](https://mypersonalrobots.org/events/haru-fest-2024)
+  - month: Jun
+    items:
+    - Keynote at [BMW Summer School](https://www.summerschool.bmw/content/dam/grpw/websites/summerschool_bmw/2024_Draft_Schedule_BMW_Summer_School_pre-final.pdf)
+    - Invited Talk at [Honda Research Institute Europe](https://www.honda-ri.de/)
+  - month: Jul
+    items:
+    - Received the [DARPA YFA](https://robotics.umich.edu/news/2025/authenticity-in-artwork-with-robotics-receives-darpa-young-faculty-award/)
+  - month: Aug
+    items:
+    - Received the NSF EAGER Award
+  - month: Nov
+    items:
+    - Keynote and panel at [FARI Conference](https://www.conference.fari.brussels/)
+- year: 2025
+  months:
+  - month: Jan
+    items:
+    - Launched the new class ROB340 at UMich
+    - Published chapter on "Metaphors" in the book "[Designing Interactions with Robots Methods and Perspectives](https://www.routledge.com/Designing-Interactions-with-Robots-Methods-and-Perspectives/Lupetti-Zaga-Cila-Sabanovic-Jung/p/book/9781032430270)"
+  - month: Feb
+    items:
+    - Poster accepted at [WeRobot 2025](https://www.werobot2025.ca/)
+    - Paper accepted in [ICRA Arts & Robotics](https://roboticart.org/icra2025/)
+    - Late-Breaking Work accepted at [CHI](https://chi2025.acm.org/)
+    - "[Talk](https://www.youtube.com/live/Z4Q-wsOOVL4?si=h1RPqLpPXWb393qe&t=1017) on “Inspiring Robots” at Chicago Creative Machines"
+  - month: Mar
+    items:
+    - Keynote speaker at the AAAI Spring Symposium on [Child-AI Interaction in the Era of Foundation Models](https://sites.google.com/iu.edu/childai-aaai2025/)
+    - Received the [Research Scouts](https://medresearch.umich.edu/office-research/about-office-research/research-scouts) Award
+  - month: Apr
+    items:
+    - Poster accepted on [WeRobot](https://www.uwindsor.ca/law/3450/werobot-2025)
+    - 'Panelist at "[Beyond Human: AI, Opera, and the Art of Machine Expression](https://events.umich.edu/event/134064)"'
+    - Organized the [HRI Design Retreat](https://hridesignretreat.com/)
+  - month: May
+    items:
+    - LBR accepted at [CHI 2025](https://chi2025.acm.org/)
+    - Demo and LBR accepted at [ICRA 2025](https://www.icra2025.org/)
+    - Award in the for Arts & Robotics at [ICRA 2025](https://www.icra2025.org/)
+  - month: Jun
+    items:
+    - Creation of [Robo Reflections](https://studiorobot.github.io/robo-reflections/), a new HRI reading group at UMich
+    - Workshop at Detroit Empower
+    - Invited Speaker at [Open Style Lab](https://www.openstylelab.org/) Summer Program
+  - month: Jul
+    items:
+    - Pictorial accepted at [DIS](https://dis.acm.org/2025/)
+    - Invited talk at ETH Social Brain Sciences
+  - month: Sep
+    items:
+    - Selected as a Rising Woman Start in Social Robotics by ICSR+AI
+  - month: Oct
+    items:
+    - Award from the [Swiss Science National Foundation (SNSF)](https://www.snf.ch/en)
+  - month: Nov
+    items:
+    - Award from [ETH RobotX](https://robotx.ethz.ch/)
+- year: 2026
+  months:
+  - month: Jan
+    items:
+    - "[Invited talk](https://youtu.be/_irQ6zOXzB4?si=tbSyLTFGW2RC7Mou&t=9) at Princeton University"
+  - month: Jan-Jun
+    items:
+    - Academic Guest at [ETH](https://ethz.ch/en.html)

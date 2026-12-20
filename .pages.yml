@@ -92,28 +92,38 @@ content:
     path: _data/news.yml
     format: yaml
     fields:
-      - name: months
-        label: News by month
+      - name: years
+        label: News by year
         type: object
-        description: 'In time order, oldest at the top. Open the current month to add to it, or add a new month at the **bottom**. The website shows the newest first, and the first 9 items before "Show More".'
+        description: 'In time order, oldest at the top. Open the current year, then the current month, to add to it. New years, months and items go at the **bottom**. The website shows the newest first, and the first 9 items before "Show More".'
         list:
           collapsible:
             collapsed: true
-            summary: "{date}"
+            summary: "{year}"
         fields:
-          - name: date
-            label: Month
-            type: string
+          - name: year
+            type: number
             required: true
-            description: Shown in front of each item, e.g. Jan 2026
-          - name: items
-            label: News items
-            type: rich-text
-            list: true
-            description: One box per news item; the newest goes at the bottom. To add a link, select the words and click the link icon in the small toolbar that appears.
-            options:
-              switcher: false
-              media: false
+          - name: months
+            label: Months
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{month}"
+            fields:
+              - name: month
+                type: string
+                required: true
+                description: Shown in front of each item together with the year, e.g. Jan
+              - name: items
+                label: News items
+                type: rich-text
+                list: true
+                description: One box per news item; the newest goes at the bottom. To add a link, select the words and click the link icon in the small toolbar that appears.
+                options:
+                  switcher: false
+                  media: false
 
   - name: press
     label: Press
@@ -270,7 +280,7 @@ content:
           - name: terms
             label: Terms taught
             type: object
-            description: One per term the course ran, with a link to that term's course website.
+            description: One per term the course ran, with a link to that term's course website. Add new terms at the bottom; the website lists the newest first.
             list:
               collapsible:
                 collapsed: false

@@ -1,7 +1,7 @@
 courses:
 - id: "HRI"
   code: ROB 340
-  title: Human Evaluation of Robot Systems
+  title: Human Evaluation of Robots
   image: "/teaching/rob340.jpg"
   description: >
     This core undergraduate course covers the fundamentals of how robots can be evaluated 
@@ -12,11 +12,11 @@ courses:
     and analyses they can conduct to understand the performance of a robot system informed by human feedback.
   terms:
     - name: Winter 2025
-      url: https://studiorobot.github.io/rob340/
+      url: https://robotdesign.studio/rob340/w25/
 
 - id: "design-for-HRI"
   code: ROB 498/599
-  title: Design For Human-Robot Interaction
+  title: Design for Human-Robot Interaction
   image: "/teaching/design-for-human-robot-interaction.png"
   description: >
     This advanced course covers fundamentals of Design for Human-Robot Interaction. 
@@ -28,4 +28,6 @@ courses:
     design ethics, etc. This course will prepare students to be full-stack interaction robot designers.
   terms:
     - name: Winter 2024
-      url: https://patricialvesoliveira.com/Design-For-HRI-Winter-2024/
+      url: https://robotdesign.studio/designforhri/w24/
+    - name: Fall 2026
+      url: https://robotdesign.studio/designforhri/f26/

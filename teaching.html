@@ -15,7 +15,7 @@ layout: page
         <p>{{ course.description }}</p>
         {% if course.terms.size > 0 %}
             The course website{% if course.terms.size > 1 %}s{% endif %} can be found at the following link{% if course.terms.size > 1 %}s{% endif %}:
-            {% for term in course.terms %}
+            {% assign terms = course.terms | reverse %}{% for term in terms %}
             {% if term.url and term.url != '' %}<a target="_blank" href="{{ term.url }}">{{ term.name }}</a>{% else %}{{ term.name }}{% endif %}{% unless forloop.last %},{% endunless %}
         {% endfor %}
 
