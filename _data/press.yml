@@ -1,29 +1,32 @@
-- 2026 [Conexus Indiana](https://conexusindiana.com/blog/2026/01/22/industry-insights-hmi-in-aml/)
-
-- 2025 [Robotics News](https://robotics.umich.edu/news/2025/hri-design-retreat/) from UMich
-
-- 2025 [MLive Newspaper](https://www.mlive.com/news/2025/08/authenticating-art-in-the-age-of-ai-with-robots-and-backing-from-the-us-military.html)
-
-- 2025 [Talking Robotics](https://open.spotify.com/episode/54w5Ocejcqos8dlBJFYCBN?si=05756ed1ebd6455b&nd=1&dlsi=c88b81c504a245f5)
-
-- 2022 Fueling Creativity [Ep 1](https://www.podbean.com/media/share/pb-vdwv6-1327784), [Ep 2](https://www.podbean.com/media/share/pb-9ku6h-13276c3)
-
-- 2022 [For UW](https://open.spotify.com/episode/5dS6uYedbwNj7Hpe5n8kBL), [by UW](https://open.spotify.com/episode/5dS6uYedbwNj7Hpe5n8kBL)
-
-- 2021 [IEEE Spectrum](https://spectrum.ieee.org/social-robots-children)
-
-- 2021 [UW Public Health](https://www.washington.edu/populationhealth/2021/09/16/project-emar-works-to-improve-adolescent-mental-health-via-a-co-designed-social-robot/)
-
-- 2021 [PCMag](https://www.pcmag.com/news/this-robot-wants-to-help-stressed-out-teens)
-
-- 2021 [NSF News](https://beta.nsf.gov/science-matters/7-cool-nsf-funded-robots-are-advancing-science-and-helping-society?linkId=115574431)
-
-- 2021 [WEVOLVER](https://www.wevolver.com/article/yolo-robot)
-
-- 2021 [Smart Meat](https://www.youtube.com/watch?v=FbF2zd4D1uI) (humorous interview!)
-
-- 2020 [Robohub Podcast](https://robohub.org/fostering-creativity-rss-pioneers-and-the-yolo-robot/)
-
-- 2018 [MIT Media Lab News](https://www.youtube.com/watch?v=DhF9PZqpKBY&index=3&list=PLj62-wQeg_DhIx6Ug1EpzgJJrCNDCQlHv)
-
-- 2018 [GQ Magazine](https://patricialvesoliveira.files.wordpress.com/2019/03/gq-patricia-alves-oliveira.pdf) (in Portuguese)
+# Oldest first. The website shows this list in reverse, so new items go at the bottom.
+items:
+- year: 2018
+  description: "[GQ Magazine](https://patricialvesoliveira.files.wordpress.com/2019/03/gq-patricia-alves-oliveira.pdf) (in Portuguese)"
+- year: 2018
+  description: "[MIT Media Lab News](https://www.youtube.com/watch?v=DhF9PZqpKBY&index=3&list=PLj62-wQeg_DhIx6Ug1EpzgJJrCNDCQlHv)"
+- year: 2020
+  description: "[Robohub Podcast](https://robohub.org/fostering-creativity-rss-pioneers-and-the-yolo-robot/)"
+- year: 2021
+  description: "[Smart Meat](https://www.youtube.com/watch?v=FbF2zd4D1uI) (humorous interview!)"
+- year: 2021
+  description: "[WEVOLVER](https://www.wevolver.com/article/yolo-robot)"
+- year: 2021
+  description: "[NSF News](https://beta.nsf.gov/science-matters/7-cool-nsf-funded-robots-are-advancing-science-and-helping-society?linkId=115574431)"
+- year: 2021
+  description: "[PCMag](https://www.pcmag.com/news/this-robot-wants-to-help-stressed-out-teens)"
+- year: 2021
+  description: "[UW Public Health](https://www.washington.edu/populationhealth/2021/09/16/project-emar-works-to-improve-adolescent-mental-health-via-a-co-designed-social-robot/)"
+- year: 2021
+  description: "[IEEE Spectrum](https://spectrum.ieee.org/social-robots-children)"
+- year: 2022
+  description: "[For UW](https://open.spotify.com/episode/5dS6uYedbwNj7Hpe5n8kBL), [by UW](https://open.spotify.com/episode/5dS6uYedbwNj7Hpe5n8kBL)"
+- year: 2022
+  description: Fueling Creativity [Ep 1](https://www.podbean.com/media/share/pb-vdwv6-1327784), [Ep 2](https://www.podbean.com/media/share/pb-9ku6h-13276c3)
+- year: 2025
+  description: "[Talking Robotics](https://open.spotify.com/episode/54w5Ocejcqos8dlBJFYCBN?si=05756ed1ebd6455b&nd=1&dlsi=c88b81c504a245f5)"
+- year: 2025
+  description: "[MLive Newspaper](https://www.mlive.com/news/2025/08/authenticating-art-in-the-age-of-ai-with-robots-and-backing-from-the-us-military.html)"
+- year: 2025
+  description: "[Robotics News](https://robotics.umich.edu/news/2025/hri-design-retreat/) from UMich"
+- year: 2026
+  description: "[Conexus Indiana](https://conexusindiana.com/blog/2026/01/22/industry-insights-hmi-in-aml/)"

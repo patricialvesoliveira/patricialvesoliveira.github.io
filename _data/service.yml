@@ -1,55 +1,54 @@
-2021:
-- conf: NSF Proposal Evaluation 
+# Oldest first. The website shows this list in reverse, so new items go at the bottom.
+items:
+- year: 2021
+  conf: NSF Proposal Evaluation
   role: Panelist
   color: evaluation
-  
-- conf: Frontiers 
+- year: 2021
+  conf: Frontiers
   role: Topic Editor
   color: evaluation
-
-- conf: ICRA Debates
+- year: 2021
+  conf: ICRA Debates
   role: Co-Organizer
   color: leadership
-  
-- conf: HRI 
+- year: 2021
+  conf: HRI
   role: SDC Co-Chair
   color: leadership
-  
-- conf: RSS
+- year: 2021
+  conf: RSS
   role: Publicity Chair
   color: leadership
-  
-- conf: Pioneers RSS 
+- year: 2021
+  conf: Pioneers RSS
   role: General Chair
   color: leadership
-
-2023:
-- conf: '[RO-MAN](https://ro-man2023.org/main)'
+- year: 2023
+  conf: "[RO-MAN](https://ro-man2023.org/main)"
   role: Reviewer
   color: evaluation
-
-2024:
-- conf: NSF Proposal Evaluation
+- year: 2024
+  conf: NSF Proposal Evaluation
   role: Panelist
   color: evaluation
-
-- conf: Book "[The Heart & The Chip](https://www.americanscientist.org/article/a-brave-new-robotic-world)"
+- year: 2024
+  conf: Book "[The Heart & The Chip](https://www.americanscientist.org/article/a-brave-new-robotic-world)"
   role: Public Review
   color: evaluation
-
-2025:
-- conf: '[C&C](https://cc.acm.org/2025/) Pictorials'
+- year: 2025
+  conf: "[C&C](https://cc.acm.org/2025/) Pictorials"
   role: Program Committee
   color: leadership
-
-- conf: '[RO-MAN](https://www.ro-man2025.org/)'
+- year: 2025
+  conf: "[RO-MAN](https://www.ro-man2025.org/)"
   role: Awards Chair
   color: leadership
-
-- conf: '[HRI](https://humanrobotinteraction.org/2025/)'
+- year: 2025
+  conf: "[HRI](https://humanrobotinteraction.org/2025/)"
   role: Program Committee
   color: leadership
-
-- conf: '[CHI](https://chi2025.acm.org/)'
+- year: 2025
+  conf: "[CHI](https://chi2025.acm.org/)"
   role: Program Committee
   color: leadership

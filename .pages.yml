@@ -1,0 +1,255 @@
+# Pages CMS configuration (https://app.pagescms.org).
+# Each entry below edits one file in _data/. Saving in the CMS commits to this
+# repository and GitHub Pages rebuilds the site.
+
+settings:
+  content:
+    merge: true
+
+media:
+  - name: images
+    label: Images (headshot, link icons)
+    input: assets/images
+    output: /assets/images
+    categories: [image]
+  - name: papers
+    label: CV (PDF)
+    input: assets/papers
+    output: /assets/papers
+  - name: teaching
+    label: Course images
+    input: teaching
+    output: /teaching
+    categories: [image]
+
+content:
+  - name: profile
+    label: Profile
+    type: file
+    path: _data/index.yml
+    format: yaml
+    fields:
+      - name: headshot
+        label: Headshot
+        type: image
+        required: true
+        options:
+          media: images
+      - name: positions
+        label: Positions
+        type: string
+        list: true
+        description: 'One line each, shown at the top of the homepage. Use `**bold**` for the title and `[text](https://url)` for links.'
+      - name: areas
+        label: Research areas
+        type: string
+        list: true
+      - name: affiliations
+        label: Affiliations
+        type: string
+        list: true
+        description: 'One per line, written as a link: `[MIDAS](https://midas.umich.edu/)`'
+      - name: statement
+        label: Statement
+        type: text
+        description: 'Links: `[text](https://url)`'
+      - name: projects
+        label: Projects
+        type: text
+        description: 'Links: `[text](https://url)`'
+      - name: cv
+        label: CV (PDF)
+        type: file
+        required: true
+        description: To replace the CV, upload the new PDF here and select it. The CV page and its download button follow this field.
+        options:
+          media: papers
+          extensions: [pdf]
+
+  - name: news
+    label: News
+    type: file
+    path: _data/news.yml
+    format: yaml
+    fields:
+      - name: items
+        label: News items
+        type: object
+        description: 'New items go at the **bottom** of this list. The website shows the list in reverse (newest first) and displays the first 9 before "Show More".'
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{date}: {description}"
+        fields:
+          - name: date
+            type: string
+            required: true
+            description: e.g. Jan 2026
+          - name: description
+            type: text
+            required: true
+            description: 'Links: `[text](https://url)`'
+          - name: video
+            label: Video link
+            type: string
+            description: Optional. Adds a YouTube icon after the item.
+            pattern:
+              regex: '^(https?://.+)?$'
+              message: Must be a full URL starting with https:// (or left empty)
+
+  - name: press
+    label: Press
+    type: file
+    path: _data/press.yml
+    format: yaml
+    fields:
+      - name: items
+        label: Press items
+        type: object
+        description: 'New items go at the **bottom** of this list. The website shows the list in reverse (newest first) and displays the first 9 before "Show More".'
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{year} {description}"
+        fields:
+          - name: year
+            type: number
+            required: true
+          - name: description
+            type: text
+            required: true
+            description: 'Usually the outlet name as a link: `[IEEE Spectrum](https://url)`. Plain text around the link is fine.'
+
+  - name: service
+    label: Service
+    type: file
+    path: _data/service.yml
+    format: yaml
+    fields:
+      - name: items
+        label: Service items
+        type: object
+        description: 'New items go at the **bottom** of this list. The website shows the list in reverse (newest first).'
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{year}: {conf} ({role})"
+        fields:
+          - name: year
+            type: number
+            required: true
+          - name: conf
+            label: Venue
+            type: string
+            required: true
+            description: 'Conference, journal, or activity. Links: `[HRI](https://url)`'
+          - name: role
+            type: string
+            required: true
+            description: e.g. Program Committee, Reviewer
+          - name: color
+            label: Badge color
+            type: select
+            required: true
+            options:
+              values:
+                - { value: leadership, label: Purple (leadership and organizing) }
+                - { value: evaluation, label: Gray (reviewing and evaluation) }
+
+  - name: students
+    label: Students
+    type: file
+    path: _data/students.yml
+    format: yaml
+    fields:
+      - name: current
+        label: PhD students
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - name: name
+            type: string
+            required: true
+          - name: in
+            label: LinkedIn URL
+            type: string
+            pattern:
+              regex: '^(https?://.+)?$'
+              message: Must be a full URL starting with https:// (or left empty)
+      - name: alumni
+        label: Alumni
+        type: object
+        description: The Alumni heading appears on the homepage once this list has at least one person.
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - name: name
+            type: string
+            required: true
+          - name: in
+            label: LinkedIn URL
+            type: string
+            pattern:
+              regex: '^(https?://.+)?$'
+              message: Must be a full URL starting with https:// (or left empty)
+
+  - name: teaching
+    label: Teaching
+    type: file
+    path: _data/teaching.yml
+    format: yaml
+    list: true
+    fields:
+      - name: id
+        label: Anchor ID
+        type: string
+        required: true
+        description: 'Short ID with no spaces. The homepage links to the course as `teaching#ID`, so avoid changing it once published.'
+        pattern:
+          regex: '^[A-Za-z0-9_-]+$'
+          message: Letters, numbers, hyphens and underscores only
+      - name: code
+        label: Course code
+        type: string
+        required: true
+        description: e.g. ROB 340
+      - name: title
+        type: string
+        required: true
+      - name: image
+        type: image
+        options:
+          media: teaching
+      - name: description
+        type: text
+      - name: terms
+        label: Terms
+        type: string
+        list: true
+        description: 'One per term, linking to that term''s course website: `[Winter 2025](https://url)`'
+
+  - name: links
+    label: Contact and social links
+    type: file
+    path: _data/links.yml
+    format: yaml
+    list: true
+    fields:
+      - name: url
+        label: URL
+        type: string
+        required: true
+        description: 'Full address, e.g. `https://...` or `mailto:name@umich.edu`'
+      - name: icon
+        type: string
+        description: 'Font Awesome classes, e.g. `fa-brands fa-linkedin`. Leave empty when using an image instead.'
+      - name: img
+        label: Image (instead of an icon)
+        type: image
+        options:
+          media: images

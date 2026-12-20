@@ -3,30 +3,17 @@ layout: default
 ---
 <div class="footer-col-wrapper clearfix">
   <div class="footer-col body-col-2" style="margin:0px;" id="picture">
-    <img src="assets/images/{{site.title_image}}" id="self_img" class="left padded"
+    <img src="{{ site.data.index.headshot | relative_url }}" id="self_img" class="left padded"
       style="margin:0px; margin-right:15px;" alt="Patrícia Alves-Oliveira Headshot">
   </div>
   <div class="footer-col body-col-3" style="margin:0px; font-size:14px;">
+    {% for position in site.data.index.positions %}
     <div>
-      <span class="focus">
-        Assistant Professor
-      </span> of <a href="https://robotics.umich.edu/" target="_blank">Robotics</a> at the
-      <a href="https://umich.edu/" target="_blank">University of Michigan</a>
-    </div>  
-    <div>
-      <span style="font-weight: bold;">
-        <a href="https://www.meta.com/" target="_blank">Meta</a> Advisory Board
-      </span>
-      on Critical Issues for AI
+      {{ position | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' | replace: '<strong>', '<span class="focus">' | replace: '</strong>', '</span>' }}
     </div>
-      <div>
-      <span style="font-weight: bold;">
-        Academic Guest
-      </span>
-      at ETH Zürich
-    </div>
+    {% endfor %}
 		<div>
-			<span class="focus">Area</span>: Human-Robot Interaction &bull; Robot Design &bull; Human-Centered Embodied AI
+			<span class="focus">Area</span>: {{ site.data.index.areas | join: ' &bull; ' }}
 		</div>
 		<div style="margin-bottom:2px;">
 			<span class="focus">Lab</span>: <a href="https://robotdesign.studio" target="_blank">Robot Studio</a>
@@ -41,10 +28,10 @@ layout: default
 		</div>
 		<div>
 		{% for link in site.data.links %}
-		<a href="{{ link.url }}" target="_blank" style="margin-right: 5px; display: inline-flex; align-items: center; justify-content: center; height: 14px; {% if link.img %} position: relative; top: 2px; {% endif %}">
-			{% if link.icon %}<i class="{{ link.icon }}" style="font-size:18px;"></i>{% endif %}
-			{% if link.img %}
-				<img width="18" height="18" src="assets/images/{{ link.img }}">
+		<a href="{{ link.url }}" target="_blank" style="margin-right: 5px; display: inline-flex; align-items: center; justify-content: center; height: 14px; {% if link.img and link.img != '' %} position: relative; top: 2px; {% endif %}">
+			{% if link.icon and link.icon != '' %}<i class="{{ link.icon }}" style="font-size:18px;"></i>{% endif %}
+			{% if link.img and link.img != '' %}
+				<img width="18" height="18" src="{{ link.img | relative_url }}">
 			{% endif %}
 		</a>
 	{% endfor %}
@@ -63,7 +50,7 @@ layout: default
 			{% for student in site.data.students.current %}
 			<div>
 				<span class='service-conf'>{{ student.name }}</span>
-				{% if student.in %}
+				{% if student.in and student.in != '' %}
 				<a href="{{ student.in }}" target="_blank">
 					<i class="fa-brands fa-linkedin"></i>
 				</a>
@@ -71,12 +58,12 @@ layout: default
 			</div>
 			{% endfor %}
 			<a href="https://robotdesign.studio/team" target="_blank">Full Team</a>
-			{% if site.data.students.alumni %}
+			{% if site.data.students.alumni.size > 0 %}
 			<div class="topic small-margin" style="padding-top:4px;">Alumni</div>
 			{% for alum in site.data.students.alumni %}
 			<div>
 				<span class='service-conf'>{{ alum.name }}</span>
-				{% if alum.in %}
+				{% if alum.in and alum.in != '' %}
 				<a href="{{ alum.in }}" target="_blank">
 					<i class="fa-brands fa-linkedin"></i>
 				</a>
@@ -91,7 +78,7 @@ layout: default
 			{% for course in site.data.teaching %}
 			  <div style="margin-bottom:3px;">
 				{{course.code}} &ndash; <a href=teaching#{{ course.id }}>{{ course.title}}</a>
-				{% if course.terms %}
+				{% if course.terms.size > 0 %}
 					({% for term in course.terms %}{{ term | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' | strip }}{% unless forloop.last %}, {% endunless %}{% endfor %})
 				{% endif %}
 			  </div>
@@ -102,21 +89,22 @@ layout: default
 	<div class="row">
 		<div class="column left-column need-padding" id="press">
 			<div class="topic small-margin">Press</div>
-			{% assign press_items = site.data.press | slice: 0, 9 %}
+			{% assign press = site.data.press.items | reverse %}
+			{% assign press_items = press | slice: 0, 9 %}
 			{% for item in press_items %}
 			<div>
-				{{ item | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}
+				{{ item.year }} {{ item.description | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}
 			</div>
 			{% endfor %}
 			<div id="extra-press" style="display: none;">
-				{% assign extra_press_items = site.data.press | slice: 9, site.data.press.size %}
+				{% assign extra_press_items = press | slice: 9, press.size %}
 				{% for item in extra_press_items %}
 				<div>
-					{{ item | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}
+					{{ item.year }} {{ item.description | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}
 				</div>
 				{% endfor %}
 			</div>
-			{% if site.data.press.size > 9 %}
+			{% if press.size > 9 %}
 			<button id="more-press" class="show-more">Show More</button>
 			{% endif %}
 		</div>
@@ -124,64 +112,33 @@ layout: default
 <div class="column right-column need-padding" id="news">
   <div class="topic small-margin">News</div>
 
-  {% assign news_index = 0 %}
+  {% assign news = site.data.news.items | reverse %}
 
-  {% for month in site.data.news %}
-    {% assign month_label = month[0] %}
-    {% assign items = month[1] %}
-
-    {% for item in items %}
-      {% if news_index < 9 %}
+  {% for item in news limit: 9 %}
         <div>
-          {% if item.first %}
-            {{ month_label }}: {{ item[0] | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}
-            {% if item[1] %}
-              - <a href="{{ item[1] }}" target="_blank" style="position: relative; top: 1px;">
-                <i class="fa-brands fa-youtube"></i>
-              </a>
-            {% endif %}
-          {% else %}
-            {{ month_label }}: {{ item | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}
+          {{ item.date }}: {{ item.description | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}
+          {% if item.video and item.video != '' %}
+            - <a href="{{ item.video }}" target="_blank" style="position: relative; top: 1px;">
+              <i class="fa-brands fa-youtube"></i>
+            </a>
           {% endif %}
         </div>
-      {% endif %}
-      {% assign news_index = news_index | plus: 1 %}
-    {% endfor %}
   {% endfor %}
 
   <div id="extra-news" style="display: none;">
-    {% assign news_index = 0 %}
-    {% for month in site.data.news %}
-      {% assign month_label = month[0] %}
-      {% assign items = month[1] %}
-
-      {% for item in items %}
-        {% if news_index >= 9 %}
-          <div>
-            {% if item.first %}
-              {{ month_label }}: {{ item[0] | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}
-              {% if item[1] %}
-                - <a href="{{ item[1] }}" target="_blank" style="position: relative; top: 1px;">
-                  <i class="fa-brands fa-youtube"></i>
-                </a>
-              {% endif %}
-            {% else %}
-              {{ month_label }}: {{ item | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}
-            {% endif %}
-          </div>
-        {% endif %}
-        {% assign news_index = news_index | plus: 1 %}
-      {% endfor %}
+    {% for item in news offset: 9 %}
+        <div>
+          {{ item.date }}: {{ item.description | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}
+          {% if item.video and item.video != '' %}
+            - <a href="{{ item.video }}" target="_blank" style="position: relative; top: 1px;">
+              <i class="fa-brands fa-youtube"></i>
+            </a>
+          {% endif %}
+        </div>
     {% endfor %}
   </div>
 
-  {% assign total_news = 0 %}
-  {% for month in site.data.news %}
-    {% assign items = month[1] %}
-    {% assign total_news = total_news | plus: items.size %}
-  {% endfor %}
-
-  {% if total_news > 9 %}
+  {% if news.size > 9 %}
     <button id="more-news" class="show-more">Show More</button>
   {% endif %}
 </div> 
@@ -190,15 +147,11 @@ layout: default
 
 {% assign all_service = "" | split: "" %}
 
-{% for year in site.data.service %}
-  {% assign year_label = year[0] %}
-  {% assign items = year[1] %}
-  {% for item in items %}
-    {% capture conf_entry %}
-      {{ year_label }}: {{ item.conf | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}|||{{ item.role }}|||{{ item.color }}
-    {% endcapture %}
-    {% assign all_service = all_service | push: conf_entry %}
-  {% endfor %}
+{% for item in site.data.service.items %}
+  {% capture conf_entry %}
+    {{ item.year }}: {{ item.conf | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}|||{{ item.role }}|||{{ item.color }}
+  {% endcapture %}
+  {% assign all_service = all_service | push: conf_entry %}
 {% endfor %}
 
 {% assign all_service = all_service | reverse %}
@@ -229,15 +182,11 @@ so total shown is 9 or less.
 
 {% assign all_service = "" | split: "" %}
 
-{% for year in site.data.service %}
-  {% assign year_label = year[0] %}
-  {% assign items = year[1] %}
-  {% for item in items %}
-    {% capture conf_entry %}
-      {{ year_label }}: {{ item.conf | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}|||{{ item.role }}|||{{ item.color }}
-    {% endcapture %}
-    {% assign all_service = all_service | push: conf_entry %}
-  {% endfor %}
+{% for item in site.data.service.items %}
+  {% capture conf_entry %}
+    {{ item.year }}: {{ item.conf | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}|||{{ item.role }}|||{{ item.color }}
+  {% endcapture %}
+  {% assign all_service = all_service | push: conf_entry %}
 {% endfor %}
 
 {% assign all_service = all_service | reverse %}

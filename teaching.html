@@ -8,11 +8,11 @@ layout: page
 
 <div class="course-row">
     <div class="course-left">
-        <img src="{{ course.image }}">
+        {% if course.image and course.image != '' %}<img src="{{ course.image }}">{% endif %}
     </div>
     <div class="course-right">
         <p>{{ course.description }}</p>
-        {% if course.terms %}
+        {% if course.terms.size > 0 %}
             The course website{% if course.terms.size > 1 %}s{% endif %} can be found at the following link{% if course.terms.size > 1 %}s{% endif %}:
             {% for term in course.terms %}
             {{ term | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' | strip }}{% unless forloop.last %},{% endunless %}
