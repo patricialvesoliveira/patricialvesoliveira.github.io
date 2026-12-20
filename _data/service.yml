@@ -1,54 +1,55 @@
-# Oldest first. The website shows this list in reverse, so new items go at the bottom.
-items:
+# In time order, oldest at the top. The website shows everything newest first, so new entries go at the bottom.
+years:
 - year: 2021
-  conf: NSF Proposal Evaluation
-  role: Panelist
-  color: evaluation
-- year: 2021
-  conf: Frontiers
-  role: Topic Editor
-  color: evaluation
-- year: 2021
-  conf: ICRA Debates
-  role: Co-Organizer
-  color: leadership
-- year: 2021
-  conf: HRI
-  role: SDC Co-Chair
-  color: leadership
-- year: 2021
-  conf: RSS
-  role: Publicity Chair
-  color: leadership
-- year: 2021
-  conf: Pioneers RSS
-  role: General Chair
-  color: leadership
+  items:
+  - conf: NSF Proposal Evaluation
+    role: Panelist
+    color: evaluation
+  - conf: Frontiers
+    role: Topic Editor
+    color: evaluation
+  - conf: ICRA Debates
+    role: Co-Organizer
+    color: leadership
+  - conf: HRI
+    role: SDC Co-Chair
+    color: leadership
+  - conf: RSS
+    role: Publicity Chair
+    color: leadership
+  - conf: Pioneers RSS
+    role: General Chair
+    color: leadership
 - year: 2023
-  conf: "[RO-MAN](https://ro-man2023.org/main)"
-  role: Reviewer
-  color: evaluation
+  items:
+  - conf: RO-MAN
+    url: https://ro-man2023.org/main
+    role: Reviewer
+    color: evaluation
 - year: 2024
-  conf: NSF Proposal Evaluation
-  role: Panelist
-  color: evaluation
-- year: 2024
-  conf: Book "[The Heart & The Chip](https://www.americanscientist.org/article/a-brave-new-robotic-world)"
-  role: Public Review
-  color: evaluation
+  items:
+  - conf: NSF Proposal Evaluation
+    role: Panelist
+    color: evaluation
+  - conf: Book "The Heart & The Chip"
+    url: https://www.americanscientist.org/article/a-brave-new-robotic-world
+    role: Public Review
+    color: evaluation
 - year: 2025
-  conf: "[C&C](https://cc.acm.org/2025/) Pictorials"
-  role: Program Committee
-  color: leadership
-- year: 2025
-  conf: "[RO-MAN](https://www.ro-man2025.org/)"
-  role: Awards Chair
-  color: leadership
-- year: 2025
-  conf: "[HRI](https://humanrobotinteraction.org/2025/)"
-  role: Program Committee
-  color: leadership
-- year: 2025
-  conf: "[CHI](https://chi2025.acm.org/)"
-  role: Program Committee
-  color: leadership
+  items:
+  - conf: C&C Pictorials
+    url: https://cc.acm.org/2025/
+    role: Program Committee
+    color: leadership
+  - conf: RO-MAN
+    url: https://www.ro-man2025.org/
+    role: Awards Chair
+    color: leadership
+  - conf: HRI
+    url: https://humanrobotinteraction.org/2025/
+    role: Program Committee
+    color: leadership
+  - conf: CHI
+    url: https://chi2025.acm.org/
+    role: Program Committee
+    color: leadership

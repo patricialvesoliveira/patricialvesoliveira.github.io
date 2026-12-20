@@ -27,7 +27,7 @@ layout: default
 			</a>
 		</div>
 		<div>
-		{% for link in site.data.links %}
+		{% for link in site.data.links.items %}
 		<a href="{{ link.url }}" target="_blank" style="margin-right: 5px; display: inline-flex; align-items: center; justify-content: center; height: 14px; {% if link.img and link.img != '' %} position: relative; top: 2px; {% endif %}">
 			{% if link.icon and link.icon != '' %}<i class="{{ link.icon }}" style="font-size:18px;"></i>{% endif %}
 			{% if link.img and link.img != '' %}
@@ -75,9 +75,10 @@ layout: default
 		 
 		<div class="column right-column need-padding" id="teaching">
 			<div class="topic small-margin">Teaching</div>
-			{% for course in site.data.teaching %}
+			{% for course in site.data.teaching.courses %}
+			  {% assign anchor = course.id %}{% unless anchor and anchor != '' %}{% assign anchor = course.code | slugify %}{% endunless %}
 			  <div style="margin-bottom:3px;">
-				{{course.code}} &ndash; <a href=teaching#{{ course.id }}>{{ course.title}}</a>
+				{{course.code}} &ndash; <a href=teaching#{{ anchor }}>{{ course.title}}</a>
 				{% if course.terms.size > 0 %}
 					({% for term in course.terms %}{% if term.url and term.url != '' %}<a target="_blank" href="{{ term.url }}">{{ term.name }}</a>{% else %}{{ term.name }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %})
 				{% endif %}
@@ -89,18 +90,24 @@ layout: default
 	<div class="row">
 		<div class="column left-column need-padding" id="press">
 			<div class="topic small-margin">Press</div>
-			{% assign press = site.data.press.items | reverse %}
-			{% assign press_items = press | slice: 0, 9 %}
-			{% for item in press_items %}
+			{% assign press = "" | split: "" %}
+			{% assign press_years = site.data.press.years | reverse %}
+			{% for group in press_years %}
+				{% assign items = group.items | reverse %}
+				{% for item in items %}
+					{% capture entry %}{{ group.year }} {{ item | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}{% endcapture %}
+					{% assign press = press | push: entry %}
+				{% endfor %}
+			{% endfor %}
+			{% for entry in press limit: 9 %}
 			<div>
-				{{ item.year }} {{ item.description | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}
+				{{ entry }}
 			</div>
 			{% endfor %}
 			<div id="extra-press" style="display: none;">
-				{% assign extra_press_items = press | slice: 9, press.size %}
-				{% for item in extra_press_items %}
+				{% for entry in press offset: 9 %}
 				<div>
-					{{ item.year }} {{ item.description | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}
+					{{ entry }}
 				</div>
 				{% endfor %}
 			</div>
@@ -112,28 +119,26 @@ layout: default
 <div class="column right-column need-padding" id="news">
   <div class="topic small-margin">News</div>
 
-  {% assign news = site.data.news.items | reverse %}
+  {% assign news = "" | split: "" %}
+  {% assign news_months = site.data.news.months | reverse %}
+  {% for month in news_months %}
+    {% assign items = month.items | reverse %}
+    {% for item in items %}
+      {% capture entry %}{{ month.date }}: {{ item | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}{% endcapture %}
+      {% assign news = news | push: entry %}
+    {% endfor %}
+  {% endfor %}
 
-  {% for item in news limit: 9 %}
+  {% for entry in news limit: 9 %}
         <div>
-          {{ item.date }}: {{ item.description | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}
-          {% if item.video and item.video != '' %}
-            - <a href="{{ item.video }}" target="_blank" style="position: relative; top: 1px;">
-              <i class="fa-brands fa-youtube"></i>
-            </a>
-          {% endif %}
+          {{ entry }}
         </div>
   {% endfor %}
 
   <div id="extra-news" style="display: none;">
-    {% for item in news offset: 9 %}
+    {% for entry in news offset: 9 %}
         <div>
-          {{ item.date }}: {{ item.description | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}
-          {% if item.video and item.video != '' %}
-            - <a href="{{ item.video }}" target="_blank" style="position: relative; top: 1px;">
-              <i class="fa-brands fa-youtube"></i>
-            </a>
-          {% endif %}
+          {{ entry }}
         </div>
     {% endfor %}
   </div>
@@ -147,11 +152,14 @@ layout: default
 
 {% assign all_service = "" | split: "" %}
 
-{% for item in site.data.service.items %}
-  {% capture conf_entry %}
-    {{ item.year }}: {{ item.conf | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}|||{{ item.role }}|||{{ item.color }}
-  {% endcapture %}
-  {% assign all_service = all_service | push: conf_entry %}
+{% for group in site.data.service.years %}
+  {% for item in group.items %}
+    {% capture venue %}{{ item.conf | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}{% endcapture %}
+    {% capture conf_entry %}
+      {{ group.year }}: {% if item.url and item.url != '' %}<a target="_blank" href="{{ item.url }}">{{ venue | strip }}</a>{% else %}{{ venue }}{% endif %}|||{{ item.role }}|||{{ item.color }}
+    {% endcapture %}
+    {% assign all_service = all_service | push: conf_entry %}
+  {% endfor %}
 {% endfor %}
 
 {% assign all_service = all_service | reverse %}
@@ -182,11 +190,14 @@ so total shown is 9 or less.
 
 {% assign all_service = "" | split: "" %}
 
-{% for item in site.data.service.items %}
-  {% capture conf_entry %}
-    {{ item.year }}: {{ item.conf | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}|||{{ item.role }}|||{{ item.color }}
-  {% endcapture %}
-  {% assign all_service = all_service | push: conf_entry %}
+{% for group in site.data.service.years %}
+  {% for item in group.items %}
+    {% capture venue %}{{ item.conf | markdownify | replace: '<a ', '<a target="_blank" ' | remove: '<p>' | remove: '</p>' }}{% endcapture %}
+    {% capture conf_entry %}
+      {{ group.year }}: {% if item.url and item.url != '' %}<a target="_blank" href="{{ item.url }}">{{ venue | strip }}</a>{% else %}{{ venue }}{% endif %}|||{{ item.role }}|||{{ item.color }}
+    {% endcapture %}
+    {% assign all_service = all_service | push: conf_entry %}
+  {% endfor %}
 {% endfor %}
 
 {% assign all_service = all_service | reverse %}

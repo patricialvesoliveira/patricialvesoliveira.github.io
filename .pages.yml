@@ -37,9 +37,12 @@ content:
           media: images
       - name: positions
         label: Positions
-        type: string
+        type: rich-text
         list: true
-        description: 'One line each, shown at the top of the homepage. Use `**bold**` for the title and `[text](https://url)` for links.'
+        description: One box per line at the top of the homepage. To add a link or bold, select the words and use the small toolbar that appears.
+        options:
+          switcher: false
+          media: false
       - name: areas
         label: Research areas
         type: string
@@ -49,7 +52,7 @@ content:
         type: object
         list:
           collapsible:
-            collapsed: true
+            collapsed: false
             summary: "{name}"
         fields:
           - name: name
@@ -57,7 +60,7 @@ content:
             required: true
             description: Short name shown on the homepage, e.g. MIDAS
           - name: url
-            label: URL
+            label: Link
             type: string
             pattern:
               regex: '^(https?://.+)?$'
@@ -65,9 +68,15 @@ content:
       - name: statement
         label: Statement
         type: rich-text
+        options:
+          switcher: false
+          media: false
       - name: projects
         label: Projects
         type: rich-text
+        options:
+          switcher: false
+          media: false
       - name: cv
         label: CV (PDF)
         type: file
@@ -83,30 +92,28 @@ content:
     path: _data/news.yml
     format: yaml
     fields:
-      - name: items
-        label: News items
+      - name: months
+        label: News by month
         type: object
-        description: 'New items go at the **bottom** of this list. The website shows the list in reverse (newest first) and displays the first 9 before "Show More".'
+        description: 'In time order, oldest at the top. Open the current month to add to it, or add a new month at the **bottom**. The website shows the newest first, and the first 9 items before "Show More".'
         list:
           collapsible:
             collapsed: true
-            summary: "{date}: {description}"
+            summary: "{date}"
         fields:
           - name: date
+            label: Month
             type: string
             required: true
-            description: e.g. Jan 2026
-          - name: description
+            description: Shown in front of each item, e.g. Jan 2026
+          - name: items
+            label: News items
             type: rich-text
-            required: true
-            description: One short line. Select text and use the link button to add a link.
-          - name: video
-            label: Video link
-            type: string
-            description: Optional. Adds a YouTube icon after the item.
-            pattern:
-              regex: '^(https?://.+)?$'
-              message: Must be a full URL starting with https:// (or left empty)
+            list: true
+            description: One box per news item; the newest goes at the bottom. To add a link, select the words and click the link icon in the small toolbar that appears.
+            options:
+              switcher: false
+              media: false
 
   - name: press
     label: Press
@@ -114,22 +121,26 @@ content:
     path: _data/press.yml
     format: yaml
     fields:
-      - name: items
-        label: Press items
+      - name: years
+        label: Press by year
         type: object
-        description: 'New items go at the **bottom** of this list. The website shows the list in reverse (newest first) and displays the first 9 before "Show More".'
+        description: 'In time order, oldest at the top. Open the current year to add to it, or add a new year at the **bottom**. The website shows the newest first, and the first 9 items before "Show More".'
         list:
           collapsible:
             collapsed: true
-            summary: "{year} {description}"
+            summary: "{year}"
         fields:
           - name: year
             type: number
             required: true
-          - name: description
+          - name: items
+            label: Press items
             type: rich-text
-            required: true
-            description: Usually the outlet name as a link (select it and use the link button). Plain text around the link is fine.
+            list: true
+            description: One box per item; the newest goes at the bottom. Type the outlet name, select it, and click the link icon in the small toolbar that appears to add the link.
+            options:
+              switcher: false
+              media: false
 
   - name: service
     label: Service
@@ -137,35 +148,51 @@ content:
     path: _data/service.yml
     format: yaml
     fields:
-      - name: items
-        label: Service items
+      - name: years
+        label: Service by year
         type: object
-        description: 'New items go at the **bottom** of this list. The website shows the list in reverse (newest first).'
+        description: 'In time order, oldest at the top. Open the current year to add to it, or add a new year at the **bottom**. The website shows the newest first.'
         list:
           collapsible:
             collapsed: true
-            summary: "{year}: {conf} ({role})"
+            summary: "{year}"
         fields:
           - name: year
             type: number
             required: true
-          - name: conf
-            label: Venue
-            type: string
-            required: true
-            description: 'Conference, journal, or activity. Links: `[HRI](https://url)`'
-          - name: role
-            type: string
-            required: true
-            description: e.g. Program Committee, Reviewer
-          - name: color
-            label: Badge color
-            type: select
-            required: true
-            options:
-              values:
-                - { value: leadership, label: Purple (leadership and organizing) }
-                - { value: evaluation, label: Gray (reviewing and evaluation) }
+          - name: items
+            label: Service items
+            type: object
+            list:
+              collapsible:
+                collapsed: false
+                summary: "{conf}"
+            fields:
+              - name: conf
+                label: Venue
+                type: string
+                required: true
+                description: Conference, journal, or activity, e.g. HRI
+              - name: url
+                label: Link
+                type: string
+                description: Optional. Makes the venue name a link.
+                pattern:
+                  regex: '^(https?://.+)?$'
+                  message: Must be a full URL starting with https:// (or left empty)
+              - name: role
+                type: string
+                required: true
+                description: e.g. Program Committee, Reviewer
+              - name: color
+                label: Type
+                type: select
+                required: true
+                description: Sets the color of the role badge.
+                options:
+                  values:
+                    - { value: leadership, label: Leadership or organizing (purple badge) }
+                    - { value: evaluation, label: Reviewing or evaluation (gray badge) }
 
   - name: students
     label: Students
@@ -178,14 +205,14 @@ content:
         type: object
         list:
           collapsible:
-            collapsed: true
+            collapsed: false
             summary: "{name}"
         fields:
           - name: name
             type: string
             required: true
           - name: in
-            label: LinkedIn URL
+            label: LinkedIn link
             type: string
             pattern:
               regex: '^(https?://.+)?$'
@@ -196,14 +223,14 @@ content:
         description: The Alumni heading appears on the homepage once this list has at least one person.
         list:
           collapsible:
-            collapsed: true
+            collapsed: false
             summary: "{name}"
         fields:
           - name: name
             type: string
             required: true
           - name: in
-            label: LinkedIn URL
+            label: LinkedIn link
             type: string
             pattern:
               regex: '^(https?://.+)?$'
@@ -214,67 +241,97 @@ content:
     type: file
     path: _data/teaching.yml
     format: yaml
-    list: true
     fields:
-      - name: id
-        label: Anchor ID
-        type: string
-        required: true
-        description: 'Short ID with no spaces. The homepage links to the course as `teaching#ID`, so avoid changing it once published.'
-        pattern:
-          regex: '^[A-Za-z0-9_-]+$'
-          message: Letters, numbers, hyphens and underscores only
-      - name: code
-        label: Course code
-        type: string
-        required: true
-        description: e.g. ROB 340
-      - name: title
-        type: string
-        required: true
-      - name: image
-        type: image
-        options:
-          media: teaching
-      - name: description
-        type: text
-      - name: terms
-        label: Terms
+      - name: courses
+        label: Courses
         type: object
-        description: One per term the course ran, linking to that term's course website.
         list:
           collapsible:
             collapsed: true
-            summary: "{name}"
+            summary: "{code}: {title}"
         fields:
-          - name: name
+          - name: id
+            type: string
+            hidden: true
+          - name: code
+            label: Course code
             type: string
             required: true
-            description: e.g. Winter 2025
-          - name: url
-            label: Course website
+            description: e.g. ROB 340
+          - name: title
             type: string
-            pattern:
-              regex: '^(https?://.+)?$'
-              message: Must be a full URL starting with https:// (or left empty)
+            required: true
+          - name: image
+            type: image
+            options:
+              media: teaching
+          - name: description
+            type: text
+          - name: terms
+            label: Terms taught
+            type: object
+            description: One per term the course ran, with a link to that term's course website.
+            list:
+              collapsible:
+                collapsed: false
+                summary: "{name}"
+            fields:
+              - name: name
+                label: Term
+                type: string
+                required: true
+                description: e.g. Winter 2025
+              - name: url
+                label: Course website
+                type: string
+                pattern:
+                  regex: '^(https?://.+)?$'
+                  message: Must be a full URL starting with https:// (or left empty)
 
   - name: links
     label: Contact and social links
     type: file
     path: _data/links.yml
     format: yaml
-    list: true
     fields:
-      - name: url
-        label: URL
-        type: string
-        required: true
-        description: 'Full address, e.g. `https://...` or `mailto:name@umich.edu`'
-      - name: icon
-        type: string
-        description: 'Font Awesome classes, e.g. `fa-brands fa-linkedin`. Leave empty when using an image instead.'
-      - name: img
-        label: Image (instead of an icon)
-        type: image
-        options:
-          media: images
+      - name: items
+        label: Links
+        type: object
+        description: The row of icons under your name and in the page footer, in this order.
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{url}"
+        fields:
+          - name: url
+            label: Link
+            type: string
+            required: true
+            description: 'Full address, e.g. `https://...` or `mailto:name@umich.edu`'
+          - name: text
+            type: string
+            hidden: true
+          - name: icon
+            type: select
+            description: Leave empty when using an image instead.
+            options:
+              placeholder: Choose an icon
+              values:
+                - { value: fa-solid fa-envelope, label: Email }
+                - { value: fa-brands fa-google-scholar, label: Google Scholar }
+                - { value: fa-brands fa-linkedin, label: LinkedIn }
+                - { value: fa-brands fa-twitter, label: Twitter (bird) }
+                - { value: fa-brands fa-x-twitter, label: X }
+                - { value: fa-brands fa-bluesky, label: Bluesky }
+                - { value: fa-brands fa-mastodon, label: Mastodon }
+                - { value: fa-brands fa-github, label: GitHub }
+                - { value: fa-brands fa-youtube, label: YouTube }
+                - { value: fa-brands fa-instagram, label: Instagram }
+                - { value: fa-brands fa-orcid, label: ORCID }
+                - { value: fa-brands fa-researchgate, label: ResearchGate }
+                - { value: fa-solid fa-globe, label: Website (globe) }
+          - name: img
+            label: Image (instead of an icon)
+            type: image
+            options:
+              media: images

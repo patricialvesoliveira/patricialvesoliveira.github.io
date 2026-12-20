@@ -3,8 +3,9 @@ layout: page
 ---
 
 
-{% for course in site.data.teaching %}
-<h3 class="dark-text" id="{{ course.id }}">{{course.code}} &ndash; {{course.title }}</h3>
+{% for course in site.data.teaching.courses %}
+{% assign anchor = course.id %}{% unless anchor and anchor != '' %}{% assign anchor = course.code | slugify %}{% endunless %}
+<h3 class="dark-text" id="{{ anchor }}">{{course.code}} &ndash; {{course.title }}</h3>
 
 <div class="course-row">
     <div class="course-left">
