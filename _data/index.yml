@@ -10,16 +10,19 @@ areas:
   - Robot Design
   - Human-Centered Embodied AI
 affiliations:
-  - "[MIDAS](https://midas.umich.edu/)"
-  - "[WI](https://medresearch.umich.edu/labs-departments/centers/weil-institute)"
-  - "[ESC](https://esc.umich.edu/)"
-  - "[OSL](https://www.openstylelab.org/)"
-statement: >+
+  - name: MIDAS
+    url: https://midas.umich.edu/
+  - name: WI
+    url: https://medresearch.umich.edu/labs-departments/centers/weil-institute
+  - name: ESC
+    url: https://esc.umich.edu/
+  - name: OSL
+    url: https://www.openstylelab.org/
+statement: >-
   To use robots as tools to learn about humans.  To use multidisciplinary
   methods from computer engineering, psychology, and design,  to build robots
   for physical and mental health, education, and the arts.  To make robots that
   are intentional in their function and aesthetically beautiful
-
 projects: >
   For details about the research projects in my lab, see [Robot
   Studio](https://www.robotdesign.studio).
